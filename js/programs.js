@@ -22,8 +22,8 @@ export const PROGRAMS = [
     id: 'elevador3', brand: 'idec', file: 'Elevador 3 pisos.LDR', il: IDEC_IL['Elevador 3 pisos.LDR'],
     title: { es: 'Elevador de 3 pisos', en: '3-floor elevator' },
     desc: {
-      es: 'Programa original de WindLDR. Cada piso tiene un sensor (SA, SB, SC) y un pulsador (PA, PB, PC). Pulsá un piso y el ascensor va hasta ahí. M0301 es el bit de arranque que en WindLDR se activaba a mano desde el monitor.',
-      en: 'Original WindLDR program. Each floor has a sensor (SA, SB, SC) and a call button (PA, PB, PC). Press a floor and the car goes there. M0301 is the start bit that was set by hand from the WindLDR monitor.',
+      es: 'Programa de WindLDR. Cada piso tiene un sensor (SA, SB, SC) y un pulsador (PA, PB, PC). Pulsá un piso y el ascensor va hasta ahí. M0301 es el bit de arranque que en WindLDR se activaba a mano desde el monitor.',
+      en: 'WindLDR program. Each floor has a sensor (SA, SB, SC) and a call button (PA, PB, PC). Press a floor and the car goes there. M0301 is the start bit that was set by hand from the WindLDR monitor.',
     },
     labels: {
       I0000: ['SA · sensor piso A', 'SA · floor A sensor', 'sym'], I0001: ['PB · pulsador piso B', 'PB · floor B button', 'sym'],
@@ -37,11 +37,7 @@ export const PROGRAMS = [
     },
     plant: { type: 'elevator', floors: 3, sensors: ['I0000', 'I0002', 'I0004'], buttons: ['I0005', 'I0001', 'I0003'], up: 'Q0000', down: 'Q0001', start: 'M0301' },
     buttons: ['I0001', 'I0003', 'I0005'],
-    fix: {
-      apply: fixElevador3,
-      es: 'Encontré dos detalles al simularlo: en el escalón del piso A, después de BPP falta la condición del pulsador C (AND I0003), así que al llegar a A el ascensor vuelve a subir solo hasta C. Y al llegar a A desde C se resetea M0002 en vez de M0010.',
-      en: 'Two details showed up in the simulation: in the floor A rung, the floor C button condition (AND I0003) is missing after BPP, so on reaching A the car goes back up to C by itself. And arriving at A from C resets M0002 instead of M0010.',
-    },
+    fix: fixElevador3,
   },
   {
     id: 'elevador2', brand: 'idec', file: 'Elevador 2 pisos.LDR', il: IDEC_IL['Elevador 2 pisos.LDR'],
@@ -63,8 +59,8 @@ export const PROGRAMS = [
     id: 'envasado', brand: 'idec', file: 'Planta de Envasado..LDR', il: IDEC_IL['Planta de Envasado..LDR'],
     title: { es: 'Planta de envasado', en: 'Bottling plant' },
     desc: {
-      es: 'Programa original de WindLDR. La cinta trae botellas; cuando el sensor detecta una, la cinta se detiene y la electroválvula llena durante T001 (7 s) o T002 (5 s) según el selector de tamaño. Los contadores C003 y C004 cuentan botellas llenas de cada tamaño.',
-      en: 'Original WindLDR program. The conveyor brings bottles; when the sensor detects one, the conveyor stops and the valve fills for T001 (7 s) or T002 (5 s) depending on the size selector. Counters C003 and C004 count filled bottles of each size.',
+      es: 'Programa de WindLDR. La cinta trae botellas; cuando el sensor detecta una, la cinta se detiene y la electroválvula llena durante T001 (7 s) o T002 (5 s) según el selector de tamaño. Los contadores C003 y C004 cuentan botellas llenas de cada tamaño.',
+      en: 'WindLDR program. The conveyor brings bottles; when the sensor detects one, the conveyor stops and the valve fills for T001 (7 s) or T002 (5 s) depending on the size selector. Counters C003 and C004 count filled bottles of each size.',
     },
     labels: {
       I0001: ['Sensor de botella', 'Bottle sensor', 'sym'], I0002: ['Selector de tamaño', 'Size selector', 'ded'],
@@ -76,11 +72,7 @@ export const PROGRAMS = [
     },
     plant: { type: 'bottling', sensor: 'I0001', selector: 'I0002', conveyor: 'Q0000', pump: 'Q0001', valve: 'Q0002' },
     switches: ['I0002'],
-    fix: {
-      apply: fixEnvasado,
-      es: 'Al simularlo aparece un detalle: en el escalón 6 se resetea M0010 en vez de M0003. Con el selector en botella grande (I0002 = 1), la primera botella se llena 7 s, pero desde la segunda la cinta sigue andando y cada botella recibe apenas 1 s; además C003 se queda en 1. Con botellas chicas funciona bien.',
-      en: 'The simulation shows a detail: rung 6 resets M0010 instead of M0003. With the selector on large bottle (I0002 = 1), the first bottle gets 7 s, but from the second one on the conveyor keeps moving and each bottle gets only about 1 s; C003 also stays at 1. Small bottles work fine.',
-    },
+    fix: fixEnvasado,
   },
   {
     id: 'apiladora', brand: 'idec', file: 'Apiladora.LDR', il: IDEC_IL['Apiladora.LDR'],
@@ -177,7 +169,7 @@ export const PROGRAMS = [
 ];
 
 /** Lista de instrucciones completa de un programa (las redes de Siemens se concatenan). */
-export function programIL(p, fixed = false) {
+export function programIL(p) {
   if (p.networks) return p.networks.flatMap((n) => n.il);
-  return fixed && p.fix ? p.fix.apply(p.il) : p.il;
+  return p.fix ? p.fix(p.il) : p.il;
 }

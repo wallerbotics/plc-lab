@@ -7,7 +7,7 @@ import { STRINGS } from './i18n.js';
 const $ = (id) => document.getElementById(id);
 const state = {
   lang: localStorage.getItem('plclab-lang') || ((navigator.language || 'en').startsWith('es') ? 'es' : 'en'),
-  prog: null, fixed: false, plc: null, plant: null, running: false, speed: 1, held: new Map(),
+  prog: null, plc: null, plant: null, running: false, speed: 1, held: new Map(),
 };
 const t = (k) => STRINGS[state.lang][k] || k;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -24,13 +24,12 @@ function fillSelect() {
 }
 
 /* ---------- carga ---------- */
-function load(id, { keepFix = false } = {}) {
+function load(id) {
   stop();
   state.held.clear();
   const p = PROGRAMS.find((x) => x.id === id) || PROGRAMS[0];
-  if (!keepFix || state.prog !== p) state.fixed = false;
   state.prog = p;
-  const il = parseIL(programIL(p, state.fixed));
+  const il = parseIL(programIL(p));
   state.plc = new PLC(il);
   document.body.classList.toggle('siemens', p.brand === 'siemens');
   $('codeLink').href = p.brand === 'siemens' ? 'https://github.com/wallerbotics/siemensSTEP7' : 'https://github.com/wallerbotics/plc-ladder';
@@ -53,14 +52,6 @@ function renderInfo() {
   $('progFile').textContent = p.file;
   $('progDesc').textContent = p.desc[state.lang];
   $('brandChip').textContent = p.brand === 'siemens' ? 'SIEMENS S7' : 'IDEC';
-  const box = $('fixBox');
-  box.hidden = !p.fix;
-  if (p.fix) {
-    $('fixText').textContent = p.fix[state.lang];
-    $('btnFix').textContent = state.fixed ? t('backOriginal') : t('tryFix');
-    box.classList.toggle('active', state.fixed);
-    box.querySelector('b').textContent = state.fixed ? t('usingFix') : t('fixTitle');
-  }
 }
 
 /* ---------- pulsadores de la máquina ---------- */
@@ -237,7 +228,6 @@ $('program').addEventListener('change', (e) => load(e.target.value));
 $('btnRun').addEventListener('click', start);
 $('btnStop').addEventListener('click', stop);
 $('btnReset').addEventListener('click', () => { const was = state.running; stop(); state.held.clear(); state.plc.reset(); if (state.plant) state.plant.reset(); renderIO(); tickOnce(); if (was) start(); });
-$('btnFix').addEventListener('click', () => { state.fixed = !state.fixed; load(state.prog.id, { keepFix: true }); });
 document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
   document.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b)); state.speed = Number(b.dataset.speed);
 }));

@@ -55,10 +55,6 @@ svg{display:block}
 .info h1{margin:0;font-family:"Space Grotesk",var(--ui);font-size:26px;letter-spacing:-.01em}
 .file{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px}
 .info p{margin:10px 0 0;color:#38445a;line-height:1.6;max-width:78ch}
-.fix{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff8e6;border:1px solid #f5d98a}
-.fix b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a6100}
-.fix p{margin:6px 0 10px;color:#5c4a12;font-size:14px}
-.fix.active{background:#eafaf0;border-color:#a8e3bf}.fix.active b{color:#147a3a}
 
 .plant-card{grid-area:plant}
 .plant{padding:14px;display:flex;justify-content:center}
