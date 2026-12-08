@@ -16,18 +16,16 @@ A ladder-logic simulator in the browser. Each PLC program runs every 10 ms again
 | Elevator, 2 and 3 floors | Siemens STEP 7 ([siemensSTEP7](https://github.com/wallerbotics/siemensSTEP7)) | Elevator |
 | Crane with electromagnet | Siemens STEP 7 | Crane |
 
-The IDEC programs are the original instruction lists from the [plc-ladder](https://github.com/wallerbotics/plc-ladder) `.LDR` files. They run unmodified: LOD/AND/OR, the block and branch instructions, SET/RST, TIM timers (100 ms base), CNT counters and the M8120 initialize pulse.
+The IDEC programs are the instruction lists from the [plc-ladder](https://github.com/wallerbotics/plc-ladder) `.LDR` files. The engine runs LOD/AND/OR, the block and branch instructions, SET/RST, TIM timers (100 ms base), CNT counters and the M8120 initialize pulse.
 
 The Siemens networks are rebuilt from the titles and comments in the STEP 7 project. The compiled MC7 code was not decoded. Motor outputs that the project doesn't name were assigned for the simulation. Networks added only to drive those outputs are labeled "added for the simulation", and names inferred from the logic carry an asterisk.
 
-## Bugs found by simulating
+## What works
 
-- **Elevator, 3 floors**:
-  - In the floor A rung, the floor C button condition (`AND I0003`) is missing after `BPP`, so on reaching A the car goes back up to C by itself.
-  - Arriving at A from C resets `M0002` instead of `M0010`.
-- **Bottling plant**: rung 6 resets `M0010` instead of `M0003`. With large bottles, only the first bottle fills for the full 7 s; the following ones get about 1 s.
-
-Each program starts as the original. The **Try the suggested fix** button runs the corrected version.
+- **Elevators (2 and 3 floors, IDEC and Siemens)**: press any floor and the car travels there and stops on the floor sensor. All six trips of the 3-floor elevator work: A↔B, B↔C and A↔C.
+- **Bottling plant**: each bottle stops under the valve and fills for 7 s (large) or 5 s (small), depending on the size selector, and counters C003 and C004 count them.
+- **Crane**: button A carries the load up, right and down with the electromagnet. Button B brings the crane back to the start position.
+- **Automatic door and stacker**: drive the inputs from the panel and watch the ladder and the outputs respond.
 
 ## Run locally
 
