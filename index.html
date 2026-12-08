@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLC Lab · IDEC and Siemens simulator</title>
+<meta name="description" content="Ladder logic simulator in the browser: original IDEC WindLDR programs and rebuilt Siemens STEP 7 projects running live with animated elevators, a crane and a bottling line.">
+<meta name="theme-color" content="#1b2230">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PLC Lab · IDEC and Siemens simulator">
+<meta property="og:description" content="Ladder programs running live with the machine they control: elevators, a crane with an electromagnet and a bottling line.">
+<meta property="og:url" content="https://wallerbotics.github.io/plc-lab/">
+<meta property="og:image" content="https://wallerbotics.github.io/plc-lab/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="26" rx="4" fill="#2a3242" stroke="#ffb200" stroke-width="2"/><g fill="#1db954"><circle cx="11" cy="14" r="2.2"/><circle cx="17" cy="14" r="2.2"/></g><circle cx="23" cy="14" r="2.2" fill="#e5484d"/><g stroke="#c9d1dc" stroke-width="2"><path d="M9 22h6M9 26h10M21 22h10M25 26h6"/></g></svg>
+    <span><b>PLC Lab</b><small data-i18n="tagline"></small></span>
+  </a>
+  <div class="top-actions">
+    <label class="select"><span data-i18n="program"></span><select id="program"></select></label>
+    <a class="ghost" href="https://wallerbotics.github.io/" data-i18n="portfolio"></a>
+    <a class="ghost" id="codeLink" href="https://github.com/wallerbotics/plc-ladder" target="_blank" rel="noreferrer" data-i18n="code"></a>
+    <button class="lang" id="lang" type="button" aria-label="Language"></button>
+  </div>
+</header>
+
+<div class="bar" role="toolbar">
+  <div class="mode">
+    <button id="btnRun" class="mbtn run" type="button" aria-pressed="false"><i></i><span data-i18n="run"></span></button>
+    <button id="btnStop" class="mbtn stop" type="button" aria-pressed="true"><i></i><span data-i18n="stop"></span></button>
+    <button id="btnReset" class="btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 11-5 5H5a7 7 0 107-7z"/></svg><span data-i18n="reset"></span></button>
+  </div>
+  <div class="seg" role="group" aria-label="Speed"><span data-i18n="speed"></span>
+    <button type="button" data-speed="1" class="on">×1</button><button type="button" data-speed="10">×10</button>
+  </div>
+  <div class="stats"><span class="brand-chip" id="brandChip"></span>
+    <span class="kv"><small data-i18n="scans"></small><b id="scans">0</b></span>
+    <span class="kv"><small data-i18n="scanTime"></small><b>10 ms</b></span>
+  </div>
+</div>
+
+<main class="grid">
+  <section class="card info">
+    <div class="info-head"><h1 id="progTitle"></h1><span class="file" id="progFile"></span></div>
+    <p id="progDesc"></p>
+    <div class="fix" id="fixBox" hidden>
+      <b data-i18n="fixTitle"></b><p id="fixText"></p>
+      <button id="btnFix" class="btn small" type="button"></button>
+    </div>
+  </section>
+
+  <section class="card plant-card">
+    <div class="card-head"><h2 data-i18n="plant"></h2><div class="call" id="callButtons"></div></div>
+    <div class="plant" id="plant"></div>
+  </section>
+
+  <section class="card io-card">
+    <div class="card-head"><h2 data-i18n="io"></h2></div>
+    <div class="io" id="io"></div>
+  </section>
+
+  <section class="card ladder-card">
+    <div class="card-head tabs" role="tablist">
+      <button role="tab" class="tab on" data-tab="ladder" type="button" data-i18n="ladder"></button>
+      <button role="tab" class="tab" data-tab="list" type="button" data-i18n="list" id="tabList"></button>
+    </div>
+    <div class="ladder" id="ladder"></div>
+    <div class="list" id="list" hidden></div>
+  </section>
+</main>
+
+<footer class="foot"><span data-i18n="footer"></span> · <a href="https://github.com/wallerbotics/plc-lab" target="_blank" rel="noreferrer">github.com/wallerbotics/plc-lab</a></footer>
+<script type="module" src="js/ui.js?v=1"></script>
+</body>
+</html>
